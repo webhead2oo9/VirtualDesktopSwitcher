@@ -4,20 +4,25 @@ Automatically switches the **Preferred Codec** in Virtual Desktop Streamer on a
 timer silently, without bringing the Streamer settings window to the
 foreground.
 
+> **Status:** Meta has patched the Quest OS FPS drop issue that motivated this
+> tool. On updated headsets you should no longer need this workaround, though the
+> project remains available for older firmware or general automated codec
+> switching.
+
 > **Prefer no injection?** A self-contained PowerShell variant that drives the
 > Streamer UI through Windows UI Automation lives on the
 > [`uia-powershell`](../../tree/uia-powershell) branch.
 
 ## Why this exists
 
-There's a known issue on Meta headsets where streaming **FPS drops after roughly
-20–30 minutes** of continuous play. Changing the codec forces the encode
-pipeline to reinitialize, which clears the drop and restores smooth frames.
+There was a known issue on Meta headsets where streaming **FPS dropped after roughly
+20–30 minutes** of continuous play. Changing the codec forced the encode
+pipeline to reinitialize, which cleared the drop and restored smooth frames.
 
-Doing that by hand every half hour sucks, or is just not feasible for sim racing. This tool automates the
+Doing that by hand every half hour sucked, or was just not feasible for sim racing. This tool automated the
 workaround: it toggles between two codecs (or rotates a list) on an interval, so
-the stream resets on its own before the slowdown sets in. The default interval
-is **25 minutes**; if you still see drops (some people experience at like 15 minutes?) lower it. It's a workaround until Meta fixes the garbage that is the Quest OS.
+the stream resets on its own before the slowdown set in. The default interval
+is **25 minutes**; if you still see drops on older firmware (some people experienced them around 15 minutes), lower it. Meta has since patched this issue in Quest OS.
 
 ## How it works
 
